@@ -1,0 +1,44 @@
+# AI Provenance Signals
+
+> Local tools and source-linked research for statistical text watermarks and
+> C2PA provenance verification. Two Python scripts, MIT licensed. It does not
+> detect proprietary provider watermarks or prove AI authorship.
+
+The repository has two entry points. `text_watermark.py` demonstrates a keyed
+green-list generator/detector and audits suspicious Unicode. `c2pa_inspect.py`
+uses the official `c2pa-python` SDK to validate manifests, asset bindings,
+signatures, signer trust, and AI-related assertions. Files are processed locally.
+
+## Run
+
+```bash
+uv run python text_watermark.py demo
+uv run python text_watermark.py audit document.txt
+uv run c2pa_inspect.py image.jpg
+```
+
+## Verify
+
+```bash
+uv run python -m unittest -v test_text_watermark.py
+uv run test_c2pa_inspect.py
+```
+
+## Entry points
+
+- [README](README.md): scope, proof, quick start, and limitations.
+- [Detector landscape](DETECTORS.md): algorithms, required secrets, community
+  implementations, C2PA validation, soft bindings, and unknown-key research.
+- [Text watermark demonstration](text_watermark.py): dependency-free keyed
+  sampling, detection, edit simulation, and Unicode audit.
+- [C2PA inspector](c2pa_inspect.py): official-SDK manifest verification and
+  concise trust/action reporting.
+- [Security](SECURITY.md): supported versions and private reporting guidance.
+
+## Hard limits
+
+- A text watermark detector needs the matching scheme, tokenizer, configuration,
+  keys, and calibrated threshold.
+- C2PA validates an intact signed assertion; it does not independently classify
+  uncredentialed content as AI-generated.
+- Generic AI-text classifiers are not provenance or watermark verifiers.
